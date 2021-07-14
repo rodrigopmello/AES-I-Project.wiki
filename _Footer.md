@@ -1,6 +1,6 @@
 # Findings
 
-In this section, We're going to present relevant remarks about our findings about our Autonomous Embedded Systems I - project and labs
+In this section, We're going to present relevant remarks about our findings for the Autonomous Embedded Systems I course - project and labs
 
 ## Lab I: Tools for the Project - CARLA Simulator
 
