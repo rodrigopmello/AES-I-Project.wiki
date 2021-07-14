@@ -27,7 +27,9 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 3. CARLA Communication: in this step, we start studying how to interact with CARLA. The protocol used during client and server interaction is TCP. The following image shows CARLA's communication pipeline:
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/pipeline-carla.png?raw=true) 
 3.1. One of the strategies could be changing libCarla and add our application communication protocol. However, it does not seem the most suitable approach.
-4. CARLA Integration: During our studies, we faced a promising approach to integrate our communication protocol with CARLA. We find an interesting presentation about CARLA integrating with Autoware and ROS. The following images present an overview of this integration:
+4. CARLA Integration: During our studies, we faced a promising approach to integrate our communication protocol with CARLA. We find an interesting presentation about CARLA integrating with Autoware and ROS. 
+5. The ROS bridge enables two-way communication between ROS and CARLA. The information from the CARLA server is translated to ROS topics. In the same way, the messages sent between nodes in ROS get translated to commands to be applied in CARLA.
+6.The following images present an overview of this integration:
 
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-pipeline.png?raw=true)
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-design.png?raw=true)
@@ -42,5 +44,7 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 ## Notes
 
 [ROS communication](http://wiki.ros.org/ROS/Patterns/Communication)
+
 [Integration video](https://www.youtube.com/watch?v=ChIgcC2scwU&ab_channel=CARLASimulator)
+
 [ROS documentation](http://wiki.ros.org/ROS/Patterns)
