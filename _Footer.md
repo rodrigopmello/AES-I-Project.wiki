@@ -37,3 +37,4 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 1. Explore how this integration works and how it can help us to integrate our communication protocol.
 2. How can we use ROS communition;
 2.1. Which kind of communication protocol will we use? Topics, Services, Actions...
+2.2. Install ROS bridge
