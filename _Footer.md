@@ -13,8 +13,14 @@ Since CARLA seems to be one of the most well-established simulator, we decided t
 
 In this lab, we installed the CARLA simulator on Linux. The following steps were executed:
 
-
 1. Install and run CARLA_0.8.2: in this step, we were able to run CARLA without major problems, however, we noticed that the PythonAPI wasn't available. Since executing a simple script was the main goal in this lab, we decided to install a newer version.
 2. Install and run CARLA_0.9.10: in this version, PythonAPI examples files were provided, which enable us to spawn news cars and pedestrians. During the execution, some errors occurred. However, these errors were related to collusions, and in the end, some cars and pedestrians were successfully spawned. Here's an example of CARLA running:
 
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/carla-simulator-example.png?raw=true)
+
+
+## Lab III: Communication Subsystem
+
+In this lab, we tried to explore how CARLA communication occurs and how we can add different application communication protocol during our experiments. Our main findings are the following (some of them may not be related with this lab purpose):
+1. We start by trying to run CARLA with lower graphics settings: Based on CARLA's documentation, the default settings use Vulkan and Epic graphics quality. The documentation also presents that some users have problems while running CARLA with Vulkan on Linux. Taking these notes into consideration, we tried executing CARLA with opengl and low quality graphics. This setup enable us to execute CARLA without problems!
+2. Since CARLA requires a lot of computational resources, we decided to run the PythonAPI's script on a different machine, which worked really well (We used --host).
