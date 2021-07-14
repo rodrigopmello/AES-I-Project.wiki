@@ -26,4 +26,5 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 2. Since CARLA requires a lot of computational resources, we decided to run the PythonAPI's script on a different machine, which worked really well (We used --host to change the default host IP).
 3. CARLA Communication: in this step we start studying how to interact with CARLA. The protocol used during client and server interaction is TCP. The following image shows CARLA's communication pipeline:
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/pipeline-carla.png?raw=true) 
-3.1. One of the strategies could be changing libCarla and add our application communication protocol. 
+3.1. One of the strategies could be changing libCarla and add our application communication protocol. However, it does not seem the most suitable approach.
+4. CARLA Integration: During our studies we faced a promising approach to integrate our communication protocol with CARLA. We find an interesting presentation about CARLA integrating with Autoware and ROS. 
