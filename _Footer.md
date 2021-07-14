@@ -23,4 +23,6 @@ In this lab, we installed the CARLA simulator on Linux. The following steps were
 
 In this lab, we tried to explore how CARLA communication occurs and how we can add different application communication protocol during our experiments. Our main findings are the following (some of them may not be related with this lab purpose):
 1. We start by trying to run CARLA with lower graphics settings: Based on CARLA's documentation, the default settings use Vulkan and Epic graphics quality. The documentation also presents that some users have problems while running CARLA with Vulkan on Linux. Taking these notes into consideration, we tried executing CARLA with opengl and low quality graphics. This setup enable us to execute CARLA without problems!
-2. Since CARLA requires a lot of computational resources, we decided to run the PythonAPI's script on a different machine, which worked really well (We used --host).
+2. Since CARLA requires a lot of computational resources, we decided to run the PythonAPI's script on a different machine, which worked really well (We used --host to change the default host IP).
+3. CARLA Communication: in this step we start studying how to interact with CARLA. The protocol used during client and server interaction is TCP. The following image shows CARLA's communication pipeline:
+![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/pipeline-carla.png?raw=true) 
