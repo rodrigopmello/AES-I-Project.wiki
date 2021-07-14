@@ -31,3 +31,9 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-pipeline.png?raw=true)
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-design.png?raw=true)
+
+### Next steps and questions
+
+1. Explore how this integration works and how it can help us to integrate our communication protocol.
+2. How can we use ROS communition;
+2.1. Which kind of communication protocol will we use? Topics, Services, Actions...
