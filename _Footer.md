@@ -4,9 +4,9 @@ In this section, We're going to present relevant remarks about our findings for 
 
 ## Lab I: Tools for the Project - CARLA Simulator
 
-Since CARLA seems to be one of the most well-established simulator, we decided to start exploring its resources and documentation. Following this strategy, we find out that: 
-1. CARLA has tons of contents and documentation, which can help us to understand how things work.
-2. Many relevant papers use CARLA, stressing our collegues claim that it is one of the most well-established simulator.
+Since CARLA seems to be one of the most well-established simulators, we decided to start exploring its resources and documentation. Following this strategy, we find out that: 
+1. CARLA has tons of content and documentation, which can help us to understand how things work.
+2. Many relevant papers use CARLA, stressing our colleagues claim that it is one of the most well-established simulators.
 
 
 ## Lab II: Simple Simulation with Adjacent Tools
@@ -21,13 +21,13 @@ In this lab, we installed the CARLA simulator on Linux. The following steps were
 
 ## Lab III: Communication Subsystem
 
-In this lab, we tried to explore how CARLA communication occurs and how we can add different application communication protocol during our experiments. Our main findings are the following (some of them may not be related with this lab purpose):
-1. We start by trying to run CARLA with lower graphics settings: Based on CARLA's documentation, the default settings use Vulkan and Epic graphics quality. The documentation also presents that some users have problems while running CARLA with Vulkan on Linux. Taking these notes into consideration, we tried executing CARLA with opengl and low quality graphics. This setup enable us to execute CARLA without problems!
+In this lab, we tried to explore how CARLA communication occurs and how we can add different application communication protocol during our experiments. Our main findings are the following (some of them may not be related to this lab purpose):
+1. We start by trying to run CARLA with lower graphics settings: Based on CARLA's documentation, the default settings use Vulkan and Epic graphics quality. The documentation also presents that some users have problems while running CARLA with Vulkan on Linux. Taking these notes into consideration, we tried executing CARLA with opengl and low-quality graphics. This setup enables us to execute CARLA without problems!
 2. Since CARLA requires a lot of computational resources, we decided to run the PythonAPI's script on a different machine, which worked really well (We used --host to change the default host IP).
-3. CARLA Communication: in this step we start studying how to interact with CARLA. The protocol used during client and server interaction is TCP. The following image shows CARLA's communication pipeline:
+3. CARLA Communication: in this step, we start studying how to interact with CARLA. The protocol used during client and server interaction is TCP. The following image shows CARLA's communication pipeline:
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/pipeline-carla.png?raw=true) 
 3.1. One of the strategies could be changing libCarla and add our application communication protocol. However, it does not seem the most suitable approach.
-4. CARLA Integration: During our studies we faced a promising approach to integrate our communication protocol with CARLA. We find an interesting presentation about CARLA integrating with Autoware and ROS. The following images presents an overview about this integration:
+4. CARLA Integration: During our studies, we faced a promising approach to integrate our communication protocol with CARLA. We find an interesting presentation about CARLA integrating with Autoware and ROS. The following images present an overview of this integration:
 
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-pipeline.png?raw=true)
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-design.png?raw=true)
@@ -35,6 +35,12 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 ### Next steps and questions
 
 1. Explore how this integration works and how it can help us to integrate our communication protocol.
-2. How can we use ROS communition;
+2. How can we use ROS communication;
 2.1. Which kind of communication protocol will we use? Topics, Services, Actions...
 2.2. Install ROS bridge
+
+## Notes
+
+[ROS communication](http://wiki.ros.org/ROS/Patterns/Communication)
+[Integration video](https://www.youtube.com/watch?v=ChIgcC2scwU&ab_channel=CARLASimulator)
+[ROS documentation](http://wiki.ros.org/ROS/Patterns)
