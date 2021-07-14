@@ -48,3 +48,5 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 [Integration video](https://www.youtube.com/watch?v=ChIgcC2scwU&ab_channel=CARLASimulator)
 
 [ROS introduction](http://wiki.ros.org/ROS/Introduction)
+
+[ROS message](http://wiki.ros.org/Messages)
