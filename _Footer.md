@@ -42,6 +42,10 @@ The following section presents some of our notes in regard of this approach.
 
 ### [Creating new sensors](https://carla.readthedocs.io/en/latest/tuto_D_create_sensor/)
 
+We have to cover all the carla communication pipeline to be able to create new sensors. The CARLA pipeline works as follows:
+![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/pipeline-carla.png?raw=true) 
+
+
 Requirements: 
 1. Build CARLA from source: requires 130 gb (cries in SSD) - [build tutorial](https://carla.readthedocs.io/en/latest/build_linux/)
 2. Remember how to code in C++.
@@ -52,7 +56,7 @@ Notes:
 
 1. Create sensors and tell CARLA how to serialize and deserialize the data;
 2. Add our communication protocol in the custom sensors and cameras;
-2. Change libCarla or CARLA pipeline to accomodate our communication protocol.
+2. Change libCarla to accomodate our communication protocol.
 
 
 **TLDR: We can use the current sensors and camera implementation to create new ones and add our communication protocol.**
@@ -60,8 +64,6 @@ Notes:
 
 #### Definitions
 
-We have to cover all the carla communication pipeline to be able to create new sensors. The CARLA pipeline works as follows:
-![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/pipeline-carla.png?raw=true) 
 
 
 Sensor actor: Actor in charge of measuring and/or simulating data. Running in Carla plugin using UE4 framework. Accessible by the user as Sensor actor.
