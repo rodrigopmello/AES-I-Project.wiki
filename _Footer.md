@@ -35,6 +35,18 @@ Carla provides some sensors and cameras implementation. If someone wants to add 
 
 We're gonna briefly present some description about each sensor and camera and the data produced/consumed by them. One can access the official documents, however, we're doing this for educational and studies purposes.
 
+
+### [Creating new sensors](https://carla.readthedocs.io/en/latest/tuto_D_create_sensor/)
+
+Requirements: 
+1. Build CARLA from source: requires 130 gb (cries in SSD) - [build tutorial](https://carla.readthedocs.io/en/latest/build_linux/)
+2. Remember how to code in C++.
+3. Understand UE4 API.
+
+#### Definitions and notes
+
+
+
 ## Lab IV: Communication Subsystem
 
 In this lab, we tried to explore how CARLA communication occurs and how we can add different application communication protocol during our experiments. Our main findings are the following (some of them may not be related to this lab purpose):
