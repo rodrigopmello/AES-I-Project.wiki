@@ -19,7 +19,23 @@ In this lab, we installed the CARLA simulator on Linux. The following steps were
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/carla-simulator-example.png?raw=true)
 
 
-## Lab III: Communication Subsystem
+
+
+## Lab III: AV Model
+
+Carla provides some sensors and cameras implementation. If someone wants to add a new sensors, it is required to change libCarla. We will present some notes regard about that topic later. Here's the list of the sensors and cameras:
+ 
+* sensor.camera.rgb
+* sensor.camera.depth
+* sensor.camera.semantic_segmentation
+* sensor.lidar.ray_cast
+* sensor.other.collision
+* sensor.other.lane_detector
+* sensor.other.obstacle
+
+We're gonna briefly present some description about each sensor and camera and the data produced/consumed by them. One can access the official documents, however, we're doing this for educational and studies purposes.
+
+## Lab IV: Communication Subsystem
 
 In this lab, we tried to explore how CARLA communication occurs and how we can add different application communication protocol during our experiments. Our main findings are the following (some of them may not be related to this lab purpose):
 1. We start by trying to run CARLA with lower graphics settings: Based on CARLA's documentation, the default settings use Vulkan and Epic graphics quality. The documentation also presents that some users have problems while running CARLA with Vulkan on Linux. Taking these notes into consideration, we tried executing CARLA with opengl and low-quality graphics. This setup enables us to execute CARLA without problems!
@@ -33,6 +49,7 @@ In this lab, we tried to explore how CARLA communication occurs and how we can a
 
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-pipeline.png?raw=true)
 ![](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/ros-design.png?raw=true)
+
 
 ### Next steps and questions
 
