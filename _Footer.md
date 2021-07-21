@@ -37,7 +37,6 @@ Carla provides some sensors and cameras implementation. If someone wants to add 
 
 We noticed that each sensor can produce data that can be mapped to carla.Image, for instance, or any other predefined object. Basically, we can have access to an array of BGRA 32-bit pixels. Since we're concern about changing the communication protocol, we have to worry about changing the sensor implementation or implementing new ones. Taking that into consideration, we did find in the official documentation how to create new sensors. 
 
-**TLDR: We can use the current sensors and camera implementation to create new one and add our communication protocol.**
 
 The following section presents some of our notes in regard of this approach. 
 
@@ -47,6 +46,17 @@ Requirements:
 1. Build CARLA from source: requires 130 gb (cries in SSD) - [build tutorial](https://carla.readthedocs.io/en/latest/build_linux/)
 2. Remember how to code in C++.
 3. Understand UE4 API.
+
+
+Notes:
+
+1. Create sensors and tell CARLA how to serialize and deserialize the data;
+2. Add our communication protocol in the custom sensors and cameras;
+2. Change libCarla or CARLA pipeline to accomodate our communication protocol.
+
+
+**TLDR: We can use the current sensors and camera implementation to create new ones and add our communication protocol.**
+
 
 #### Definitions
 
@@ -75,9 +85,11 @@ We have to create methods for serialization and deserialization
 static Buffer Serialize(const Sensor &, ...) -> A carla::Buffer is just a dynamically allocated piece of raw memory with some convenient functionality, we're going to use it to send raw data to the client.
 
 
-
-
 [Sensor implementation example](https://gist.github.com/nsubiron/011fd1b9767cd441b1d8467dc11e00f9)
+
+
+
+**TLDR: We can use the current sensors and camera implementation to create new one and add our communication protocol.**
 
 
 ## Lab IV: Communication Subsystem
