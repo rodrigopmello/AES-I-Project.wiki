@@ -10,5 +10,7 @@ Based on our colegue's code, We were able to start exploring how we can employ S
 1. Execute the code with an initial version of SmartData on Linux: Even though the latest version provided by other group seems to work, we faced some compiling errors regarding to htonl. To compile the application we added the ifdef instruction regarding to htons.
 
 
-2. Spawn one node and one sink: in this step we started udp server on Linux on port 5001. After running this server, we were able to spawn one node and one sink. The following image presents an execution:
+2. Spawn nodes and sink: in this step we started udp server on Linux on port 5001. After running this server, we were able to spawn one node and one sink. The following image presents an execution of two nodes:
+
+[https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/nodes.jpeg](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/nodes.jpeg)
 
