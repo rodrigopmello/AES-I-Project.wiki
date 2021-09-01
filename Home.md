@@ -6,5 +6,11 @@ In this part of the project our main goal was to implement ways of using SmartDa
 
 ### SmartData on Linux - Experiments
 
-Based on our colegue's code, We were able to start exploring how we can employ SmartData on our project. 
+Based on our colegue's code, We were able to start exploring how we can employ SmartData on our project. We started our implementation by exploring how SmartData works. The executed steps were the following:
+1. Execute the code with an initial version of SmartData on Linux: Even though the latest version provided by other group seems to work, we faced some compiling errors regarding to htonl. To compile the application we added the following instructions:
 
+#ifdef htons
+#undef htons
+#endif
+
+2. 
