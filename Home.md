@@ -49,4 +49,5 @@ the instruction from [https://currentmillis.com/](https://currentmillis.com/). A
 
 1. We are receiving and interpreting the messages;
 2. The timestamps seem to be right;
-3. We are trying to figure out why the condition that checked whether a buffer is destined to sink. When this condition is met, the Smartdata update will occur.  
+3. We are trying to figure out whether adding the instruction '**buf->destined_to_me = true;**' is the right way to fix this problem;
+4. After adding this instruction, the application seems to be working!
