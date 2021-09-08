@@ -40,5 +40,5 @@ We start our tests by creating a simple multicast group in the 224.0.0.1 address
 
 In this part of the experiment we started by changing the way the SmartData binds with a socket. In previous versions, each time a node or sink was about to send a message, it would bind to a new socket and port. We changed this behaviour by adding the server address configuration as a class attribute, which enabled us to define that an object from the UDPNIC class only binds to a socket in its creation. 
 
-
+As we progress in our experiments, we noticed that the receiving must be changed too. In the previous version, the function **receive_thread** spawned during an object creation, never actually executes the virtual function **receive**, that process the received packet. Our changes consist in removing the condition that used the select function, and employ the function recvfrom with the flag WAITALL.  
 
