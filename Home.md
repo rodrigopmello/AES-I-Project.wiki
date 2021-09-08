@@ -21,12 +21,7 @@ Based on our colleague's code, We were able to start exploring how we can employ
 
 #### Experiments
 
-During our experiments, we noticed that the sink wasn't working as expected, even though it seems like the sink was defined in the correct region and unit. In this part of the experiment, we tried using Wireshark, filtering port 5001. When executing the node and the sink, we noticed the following error:
-
-![ICMP error](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/icmp.png)  
-
-
-After some debugging, we found out that the UDPNIC class wasn't working as expected. So we started exploring how we can fix the send and receive function. In the next section we detailed how we alter this two function.
+During our experiments, we noticed that the sink and node weren't working as expected, even though it seems like the sink was defined in the correct region and unit. After some debugging, we found out that the UDPNIC class wasn't working as expected. So we started exploring how we can fix the send and receive functions. In the next section we detailed how we altered this two functions.
 
 #### Creating UDP sockets
 
@@ -40,6 +35,12 @@ We start our tests by creating a simple multicast group in the 224.0.0.1 address
 
 In this part of the experiment we started by changing the way the SmartData binds with a socket. In previous versions, each time a node or sink was about to send a message, it would bind to a new socket and port. We changed this behaviour by adding the server address configuration as a class attribute, which enabled us to define that an object from the UDPNIC class only binds to a socket in its creation. 
 
-As we progress in our experiments, we noticed that the receiving and sending functions must be changed too. In the previous version, the function **receive_thread** spawned during an object creation, never actually executes the virtual function **receive**, that process the received packet. Our changes consist in removing the condition that used the select function, and employ the function recvfrom with the flag WAITALL. In the sending part, we changed the data sent to other peers, since since it seemed to be incorrect. We start sending the frame, not the link.
+As we progress in our experiments, we noticed that the receiving and sending functions must be changed too. In the previous version, the function **receive_thread** spawned during an object creation, never actually executes the virtual function **receive**, that process the received packet. Our changes consist in removing the condition that used the select function, and employ the function recvfrom with the flag WAITALL. In the sending part, we changed the data sent to other peers, since it seemed to be incorrect. We start sending the frame, not the link.
 
-Since both the sending and receiving wasn't working as expected, the node and the sink couldn't actually process the received packets, in which the interpretation of the received packets always seemed to be a REVOKE message. We also noticed that the the received buffer wasn't being created correctly.
+Both the sending and receiving wasn't working as expected, the node and the sink couldn't actually process the received packets, in which the interpretation of the received packets were always a REVOKE message. To fix these function we tried using the previous implemented version of the function **receive**. However, the interpretation was still wrong. After our collegues helped us, we were able to interpret the messages inside of the receiving thread. 
+
+After finding a way of creating the received buffer, we noticed the timestamp inside of the messages wasn't correct. To fix this problem we used the following:
+**instruction std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();**
+
+
+
