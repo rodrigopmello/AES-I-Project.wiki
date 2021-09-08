@@ -40,7 +40,8 @@ As we progress in our experiments, we noticed that the receiving and sending fun
 Both the sending and receiving wasn't working as expected, the node and the sink couldn't actually process the received packets, in which the interpretation of the received packets were always a REVOKE message. To fix these function we tried using the previous implemented version of the function **receive**. However, the interpretation was still wrong. After our collegues helped us, we were able to interpret the messages inside of the receiving thread. 
 
 After finding a way of creating the received buffer, we noticed the timestamp inside of the messages wasn't correct. To fix this problem we used the following:
+
 **instruction std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();**
 
-
-
+We aren't certain the impact or whether this is the right choice, but it seems to fix the problem of different timestamps. We extracted 
+the instruction from [https://currentmillis.com/](https://currentmillis.com/)
