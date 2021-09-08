@@ -42,3 +42,4 @@ In this part of the experiment we started by changing the way the SmartData bind
 
 As we progress in our experiments, we noticed that the receiving and sending functions must be changed too. In the previous version, the function **receive_thread** spawned during an object creation, never actually executes the virtual function **receive**, that process the received packet. Our changes consist in removing the condition that used the select function, and employ the function recvfrom with the flag WAITALL. In the sending part, we changed the data sent to other peers, since since it seemed to be incorrect. We start sending the frame, not the link.
 
+Since both the sending and receiving wasn't working as expected, the node and the sink couldn't actually process the received packets, in which the interpretation of the received packets always seemed to be a REVOKE message. We also noticed that the way that the received buffer wasn't being created correctly.
