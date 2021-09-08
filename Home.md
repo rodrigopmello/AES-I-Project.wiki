@@ -4,6 +4,8 @@ Welcome to the AES-I wiki!
 
 In this part of the project, our main goal was to implement ways of using SmartData as our communication protocol. In the following sessions, we will describe what we were able to achieve, limitations, and next steps.
 
+### SmartData notes
+
 ### SmartData on Linux
 
 Based on our colleague's code, We were able to start exploring how we can employ SmartData on our project. We started our implementation by exploring how SmartData works. The executed steps were the following:
@@ -28,6 +30,15 @@ After some debugging, we found out that the UDPNIC class wasn't working as expec
 
 #### Creating UDP sockets
 
-We start by our tests by creating a simple multicast group in the 224.0.0.1 address and port 5001. The udp multicast server can be found in the file named **mc_server.py**. The main goal of this server is to receive connections from differents nodes and sink, and route the messages to others that are connected to the group. We used netcat to test whether the multicast server works as expected. The following image shows the server receiving and sending messages:
+We start our tests by creating a simple multicast group in the 224.0.0.1 address and port 5001. The udp multicast server can be found in the file named **mc_server.py**. The main goal of this server is to receive connections from differents nodes and sink, and route the messages to others that are connected to the group. We used netcat to test whether the multicast server works as expected. The following image shows the server receiving and sending messages properly:
 
 ![multicast server](https://github.com/rodrigopmello/AES-I-Project/blob/dev/images/mc_server.png)
+
+
+
+### UDPNIC
+
+In this part of the experiment we started by changing the way the SmartData binds with a socket. In previous versions, each time a node or sink was about to send a message, it would bind to a new socket and port. We changed this behaviour by adding the server address configuration as a class attribute, which enabled us to define that an object from the UDPNIC class only binds to a socket in its creation. 
+
+
+
