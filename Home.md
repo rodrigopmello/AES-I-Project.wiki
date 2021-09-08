@@ -24,4 +24,11 @@ During our experiments, we noticed that the sink wasn't working as expected, eve
 ![ICMP error](https://github.com/rodrigopmello/AES-I-Labs/blob/main/images/icmp.png)  
 
 
-We believe that the error can stop the sink from receiving updates from the node.
+After some debugging, we found out that the UDPNIC class wasn't working as expected. So we started exploring how we can fix the send and receive function. In the next section we detailed how we alter this two function.
+
+#### Creating UDP sockets
+
+We start by our tests by creating a simple multicast group in the 224.0.0.1 address and port 5001. The udp multicast server can be found in the file named **mc_server.py**. The main goal of this server is to receive connections from differents nodes and sink, and route the messages to others that are connected to the group. We used netcat to test whether the multicast server works as expected. The following image shows the server receiving and sending messages:
+
+[https://github.com/rodrigopmello/AES-I-Project/blob/dev/images/mc_server.png](https://github.com/rodrigopmello/AES-I-Project/blob/dev/images/mc_server.png)
+
