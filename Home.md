@@ -30,5 +30,4 @@ After some debugging, we found out that the UDPNIC class wasn't working as expec
 
 We start by our tests by creating a simple multicast group in the 224.0.0.1 address and port 5001. The udp multicast server can be found in the file named **mc_server.py**. The main goal of this server is to receive connections from differents nodes and sink, and route the messages to others that are connected to the group. We used netcat to test whether the multicast server works as expected. The following image shows the server receiving and sending messages:
 
-[https://github.com/rodrigopmello/AES-I-Project/blob/dev/images/mc_server.png](https://github.com/rodrigopmello/AES-I-Project/blob/dev/images/mc_server.png)
-
+![multicast server](https://github.com/rodrigopmello/AES-I-Project/blob/dev/images/mc_server.png)
