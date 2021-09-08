@@ -21,11 +21,11 @@ Based on our colleague's code, We were able to start exploring how we can employ
 
 #### Experiments
 
-During our experiments, we noticed that the sink and node weren't working as expected, even though it seems like the sink was defined in the correct region and unit. After some debugging, we found out that the UDPNIC class wasn't working as expected. So we started exploring how we can fix the send and receive functions. In the next section we detailed how we altered this two functions.
+During our experiments, we noticed that the sink and node weren't working as expected, even though it seems like the sink was defined in the correct region and unit. After some debugging, we found out that the UDPNIC class wasn't working as expected. So we started exploring how we can fix the send and receive functions. In the next section, we detailed how we altered these two functions.
 
 #### Creating UDP sockets
 
-We start our tests by creating a simple multicast group in the 224.0.0.1 address and port 5001. The udp multicast server can be found in the file named **mc_server.py**. The main goal of this server is to receive connections from differents nodes and sink, and route the messages to others that are connected to the group. We used netcat to test whether the multicast server works as expected. The following image shows the server receiving and sending messages properly:
+We start our tests by creating a simple multicast group in the 224.0.0.1 address and port 5001. The udp multicast server can be found in the file named **mc_server.py**. The main goal of this server is to receive connections from differents nodes and sink and route the messages to others that are connected to the group. We used netcat to test whether the multicast server works as expected. The following image shows the server receiving and sending messages properly:
 
 ![multicast server](https://github.com/rodrigopmello/AES-I-Project/blob/dev/images/mc_server.png)
 
@@ -33,15 +33,20 @@ We start our tests by creating a simple multicast group in the 224.0.0.1 address
 
 ### UDPNIC
 
-In this part of the experiment we started by changing the way the SmartData binds with a socket. In previous versions, each time a node or sink was about to send a message, it would bind to a new socket and port. We changed this behaviour by adding the server address configuration as a class attribute, which enabled us to define that an object from the UDPNIC class only binds to a socket in its creation. 
+In this part of the experiment, we started by changing the way the SmartData binds with a socket. In previous versions, each time a node or sink was about to send a message, it would bind to a new socket and port. We changed this behavior by adding the server address configuration as a class attribute, which enabled us to define that an object from the UDPNIC class only binds to a socket in its creation. 
 
-As we progress in our experiments, we noticed that the receiving and sending functions must be changed too. In the previous version, the function **receive_thread** spawned during an object creation, never actually executes the virtual function **receive**, that process the received packet. Our changes consist in removing the condition that used the select function, and employ the function recvfrom with the flag WAITALL. In the sending part, we changed the data sent to other peers, since it seemed to be incorrect. We start sending the frame, not the link.
+As we progress in our experiments, we noticed that the receiving and sending functions must be changed too. In the previous version, the function **receive_thread** spawned during object creation, never actually executes the virtual function **receive**, that processes the received packet. Our changes consist in removing the condition that used the select function and employs the function recvfrom with the flag WAITALL. In the sending part, we changed the data sent to other peers, since it seemed to be incorrect. We start sending the frame, not the link.
 
-Both the sending and receiving wasn't working as expected, the node and the sink couldn't actually process the received packets, in which the interpretation of the received packets were always a REVOKE message. To fix these function we tried using the previous implemented version of the function **receive**. However, the interpretation was still wrong. After our collegues helped us, we were able to interpret the messages inside of the receiving thread. 
+Both the sending and receiving weren't working as expected, the node and the sink couldn't process the received packets, in which the interpretation of the received packets was always a REVOKE message. To fix these functions we tried using the previously implemented version of the function **receive**. However, the interpretation was still wrong. After our colleagues helped us, we were able to interpret the messages inside of the receiving thread. 
 
 After finding a way of creating the received buffer, we noticed the timestamp inside of the messages wasn't correct. To fix this problem we used the following:
 
 **instruction std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();**
 
-We aren't certain the impact or whether this is the right choice, but it seems to fix the problem of different timestamps. We extracted 
-the instruction from [https://currentmillis.com/](https://currentmillis.com/)
+We aren't certain of the impact or whether this is the right choice, but it seems to fix the problem of different timestamps. We extracted 
+the instruction from [https://currentmillis.com/](https://currentmillis.com/). After this addition, we are in the current situation:
+
+
+1. We are receiving and interpreting the messages;
+2. The timestamps seem to be right;
+3. We are trying to figure out why the condition that checked whether a buffer is destined to sink. When this condition is met, the Smartdata update will occur.  
