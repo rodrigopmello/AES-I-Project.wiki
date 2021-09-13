@@ -61,7 +61,7 @@ the instruction from [https://currentmillis.com/](https://currentmillis.com/). A
 ### Implementation Steps
 
 1. Communicate Python API with SmartData on Linux: 
-2. Send image: bytes x file directory;
+2. Send image: bytes x file directory. We can send the car detection output and combine with symbolic knowledge to output a decision
 3. Create Digital SmartData: 64 kb - can use opencv in PythonAPI and crop the image using ROI (region of interest);
 4. Create nodes that will encapsulate images with SmartData and SmartData via UDP to the sink;
 5. Nodes will work as the roadside agent's sensors;
