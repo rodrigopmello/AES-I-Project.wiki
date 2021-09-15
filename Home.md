@@ -80,3 +80,13 @@ Mapping the AES for vulnerable points to the application safety, that are when t
 ![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/carla-security-diagram.png)
 
 To handle this problem encryption of the data sent through the APIs, using the RSA method with a Python library named rsa (https://github.com/sybrenstuvel/python-rsa/). This library provides functions to easily generate private and public keys and encrypt and decrypt the information in the data. All the data is encrypted before being sent through the API and decrypted after be received in each component. This method was selected because each component will have access just to his keys to decrypt decode, keeping part of the security system even when one of the components has the access compromised.
+
+The SmartData application reads the data accessing straight in the flat memory, therefore no data is interceptable through the networking. The processing of data sharing between the Agents and the SmartData follows the steps below:
+1. Agent writes the answer in the flat memory.
+2. Node and Sink are created and keep "waiting" and processing messages.
+3. Node reads from flat memory the decision of the Agent and converts it to long int with hexadecimal.
+4. Sink keeps obtaining the long int and interprets the answer.
+
+The following diagram includes the representation of the SmartData in the process.
+
+![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/security-with-smartdata.png)
