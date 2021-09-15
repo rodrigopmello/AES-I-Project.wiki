@@ -70,3 +70,13 @@ the instruction from [https://currentmillis.com/](https://currentmillis.com/). A
 8. Create sinks that will receive the congestion status message from the roadside agent reason about it;
 9. Sinks will work as the car agent;
 10. Car agent's reasoning output will control CARLA via Python API. 
+
+## Security Mechanisms Implementation
+
+Mapping the AES for vulnerable points to the application safety, that are when the communication between distinct components happens. As represented in the image below, the communication between the Carla engine, the Roadside Agent, and the Car Agent is running with raw data and it can be intercepted and manipulated by malicious users.
+
+### Diagram of System Vulnerabilities
+
+![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/Carla Security Diagram.png)
+
+To handle with this problem...
