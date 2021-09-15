@@ -79,4 +79,4 @@ Mapping the AES for vulnerable points to the application safety, that are when t
 
 ![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/carla-security-diagram.png)
 
-To handle with this problem...
+To handle this problem encryption of the data sent through the APIs, using the RSA method with a Python library named rsa (https://github.com/sybrenstuvel/python-rsa/). This library provides functions to easily generate private and public keys and encrypt and decrypt the information in the data. All the data is encrypted before being sent through the API and decrypted after be received in each component. This method was selected because each component will have access just to his keys to decrypt decode, keeping part of the security system even when one of the components has the access compromised.
