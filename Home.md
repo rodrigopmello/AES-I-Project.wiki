@@ -77,6 +77,6 @@ Mapping the AES for vulnerable points to the application safety, that are when t
 
 ### Diagram of System Vulnerabilities
 
-![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/Carla Security Diagram.png)
+![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/carla-security-diagram.png)
 
 To handle with this problem...
