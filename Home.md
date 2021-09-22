@@ -73,7 +73,7 @@ the instruction from [https://currentmillis.com/](https://currentmillis.com/). A
 
 ## Security Mechanisms Implementation
 
-Mapping the AES for vulnerable points to the application safety, that are when the communication between distinct components happens. As represented in the image below, the communication between the Carla engine, the Roadside Agent, and the Car Agent is running with raw data and it can be intercepted and manipulated by malicious users.
+Mapping the AES for vulnerable points to the application safety, that is when the communication between distinct components happens. As represented in the image below, the communication between the Carla engine, the Roadside Agent, and the Car Agent is running with raw data and it can be intercepted and manipulated by malicious users.
 
 ### Diagram of System Vulnerabilities
 
@@ -84,9 +84,17 @@ To handle this problem encryption of the data sent through the APIs, using the R
 The SmartData application reads the data accessing straight in the flat memory, therefore no data is interceptable through the networking. The processing of data sharing between the Agents and the SmartData follows the steps below:
 1. Agent writes the answer in the flat memory.
 2. Node and Sink are created and keep "waiting" and processing messages.
-3. Node reads from flat memory the decision of the Agent and converts it to long int with hexadecimal.
+3. Node reads from flat memory the decision of the Agent and converts it too long int with hexadecimal.
 4. Sink keeps obtaining the long int and interprets the answer.
 
 The following diagram includes the representation of the SmartData in the process.
 
 ![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/security-with-smartdata.png)
+
+To avoid cyber attacks of impostors trying to pretend to be an object near to the autonomous vehicle sending information, a security system will be implemented applying geohash to verify if the localization of the object is really close to the autonomous vehicle.
+
+Geohash has the property to generate a hash code that preserves the distance relation between two differents localizations values without revealing the true position of the object.
+
+![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/Geohash.png)
+
+To implement the Geohash function was applied the Python library pygeohash that provides a a function to encode the latitude and longitude data of the location and the degree of precision.
