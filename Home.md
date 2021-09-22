@@ -55,21 +55,18 @@ the instruction from [https://currentmillis.com/](https://currentmillis.com/). A
 
 ### Diagram using SmartData
 
-![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/screenshot_7.png)
+![diagram](https://github.com/rodrigopmello/AES-I-Project/blob/main/images/new_design-Page-2.drawio.png?raw=true)
 
 
 ### Implementation Steps
 
-1. Communicate Python API with SmartData on Linux: 
-2. Send image: bytes x file directory. We can send the car detection output and combine with symbolic knowledge to output a decision
-3. Create Digital SmartData: 64 kb - can use opencv in PythonAPI and crop the image using ROI (region of interest);
-4. Create nodes that will encapsulate images with SmartData and SmartData via UDP to the sink;
-5. Nodes will work as the roadside agent's sensors;
-6. Create roadside agent that will process the sensors perceptions: roadside agent must know how to work with SmartData;
-7. Roadisde agent encapsulates its decision with SmartData;
-8. Create sinks that will receive the congestion status message from the roadside agent reason about it;
-9. Sinks will work as the car agent;
-10. Car agent's reasoning output will control CARLA via Python API. 
+1. Communicate Python API with SmartData on Linux;
+2. Roadside agent sends the decision about the lane congestion via UDP sockets on port 5050;
+3. Roadside agent creates decisions that should be encapsulated with SmartData;
+4. Nodes will work as the roadside agent's actuator;
+5. Create sinks that will receive the congestion status message from the roadside agent;
+6. Car agent's sensors will receive SmartData and reason about it;
+7. Car agent's reasoning output will control CARLA via Python API. 
 
 ## Security Mechanisms Implementation
 
